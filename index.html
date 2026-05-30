@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>砸金蛋 · 好运连连</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- 背景装饰层 -->
+    <div class="bg-decoration">
+        <div class="lantern lantern-left">
+            <div class="lantern-top"></div>
+            <div class="lantern-body">福</div>
+            <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern lantern-right">
+            <div class="lantern-top"></div>
+            <div class="lantern-body">运</div>
+            <div class="lantern-tassel"></div>
+        </div>
+        <div class="floating-coins">
+            <span class="coin">¥</span>
+            <span class="coin">¥</span>
+            <span class="coin">¥</span>
+            <span class="coin">¥</span>
+            <span class="coin">¥</span>
+            <span class="coin">¥</span>
+        </div>
+    </div>
+
+    <!-- 顶部信息栏 -->
+    <header class="top-bar">
+        <div class="user-card" id="userCard">
+            <img id="userAvatar" class="user-avatar" alt="头像" />
+            <div class="user-info">
+                <div class="user-name" id="userName">访客</div>
+                <div class="user-dept" id="userDept">欢迎参与活动</div>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-label">当前局数</div>
+                <div class="stat-value">第 <span id="remainCount">1</span> 局</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-label">累计开蛋</div>
+                <div class="stat-value"><span id="openedCount">0</span> 个</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主标题 -->
+    <section class="hero">
+        <div class="hero-banner">
+            <div class="banner-decor banner-decor-left">🎉</div>
+            <h1 class="hero-title">
+                <span class="char">砸</span>
+                <span class="char">金</span>
+                <span class="char">蛋</span>
+            </h1>
+            <div class="banner-decor banner-decor-right">🎊</div>
+        </div>
+        <p class="hero-subtitle">点击金蛋 · 揭晓今日好运</p>
+        <div class="hero-line">
+            <span class="line-deco"></span>
+            <span class="line-text">✦ 九蛋九运 · 一局一砸 ✦</span>
+            <span class="line-deco"></span>
+        </div>
+    </section>
+
+    <!-- 金蛋舞台 -->
+    <main class="stage">
+        <!-- 局数提示条 -->
+        <div class="round-tip" id="roundTip">
+            <span class="tip-dot"></span>
+                <span>第 <b>1</b> 局 · 请选择金蛋砸开（每局可砸 <b>2</b> 个）</span>
+        </div>
+
+        <!-- 锤子（跟随鼠标）- 黄金福锤 -->
+        <div class="hammer" id="hammer">
+            <div class="hammer-trail"></div>
+            <div class="hammer-body">
+                <div class="hammer-handle">
+                    <div class="handle-grip"></div>
+                    <div class="handle-ring handle-ring-top"></div>
+                    <div class="handle-ring handle-ring-bottom"></div>
+                    <div class="handle-tassel">
+                        <div class="tassel-knot"></div>
+                        <div class="tassel-strand"></div>
+                    </div>
+                </div>
+                <div class="hammer-head">
+                    <div class="head-face head-face-front">福</div>
+                    <div class="head-shine"></div>
+                    <div class="head-rivet head-rivet-tl"></div>
+                    <div class="head-rivet head-rivet-tr"></div>
+                    <div class="head-rivet head-rivet-bl"></div>
+                    <div class="head-rivet head-rivet-br"></div>
+                </div>
+            </div>
+            <div class="hammer-sparks">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- 金蛋台 -->
+        <div class="egg-grid" id="eggGrid">
+            <!-- 9个金蛋将由JS动态生成 -->
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-bar">
+            <button class="btn btn-primary btn-next" id="nextRoundBtn">
+                <span class="btn-icon">🔀</span>
+                <span>下一局 · 重新打乱</span>
+                <span class="btn-arrow">→</span>
+            </button>
+            <button class="btn btn-secondary" id="resetBtn">
+                <span class="btn-icon">🔄</span>
+                <span>清空记录</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- 已开奖列表 -->
+    <section class="result-list" id="resultList">
+        <h3 class="list-title">
+            <span class="title-bar"></span>
+            历史好运清单
+            <span class="title-bar"></span>
+        </h3>
+        <div class="list-container" id="listContainer">
+            <div class="list-empty">还未开启任何金蛋，快去砸一个吧 🔨</div>
+        </div>
+    </section>
+
+    <!-- 中奖弹窗 -->
+    <div class="modal-mask" id="modalMask">
+        <div class="modal">
+            <div class="modal-fireworks">
+                <span>✦</span><span>✧</span><span>✦</span>
+                <span>✧</span><span>✦</span><span>✧</span>
+            </div>
+            <div class="modal-header">
+                <div class="modal-icon">🎁</div>
+                <div class="modal-title">恭喜获得</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-paper">
+                    <div class="paper-corner paper-corner-tl"></div>
+                    <div class="paper-corner paper-corner-tr"></div>
+                    <div class="paper-corner paper-corner-bl"></div>
+                    <div class="paper-corner paper-corner-br"></div>
+                    <div class="paper-content" id="modalContent">奖品内容</div>
+                    <div class="paper-stamp">幸运</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary modal-btn" id="modalCloseBtn">
+                    <span>知道了</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
